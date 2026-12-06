@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Meme Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 600px;
+      margin: 30px auto;
+    }
+    input, button {
+      display: block;
+      margin-bottom: 10px;
+    }
+    img {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Meme Generator</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+    <input type="text" name="top_text" placeholder="Zgornji tekst">
+    <input type="text" name="bottom_text" placeholder="Spodnji tekst">
+    <button type="submit">Ustvari meme</button>
+  </form>
+
+  {% if meme %}
+  <img src="data:image/png;base64,{{ meme }}">
+  {% endif %}
+</body>
+</html>
